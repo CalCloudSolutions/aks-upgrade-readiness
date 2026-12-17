@@ -1,0 +1,18 @@
+{
+  "nodeCount": 4,
+  "maxSurge": "25%",
+  "desired": 3,
+  "ready": 2,
+  "serviceFloor": 2,
+  "eligibleSpareNodes": 1,
+  "expectedPods": 3,
+  "currentHealthy": 2,
+  "desiredHealthy": 2,
+  "disruptionsAllowed": 0,
+  "observationsCurrent": true,
+  "singleBudgetMatches": true,
+  "oneReplicaPerHost": true,
+  "surgeQuotaVerified": true,
+  "addressSpaceVerified": null,
+  "recoveryRehearsed": true
+}

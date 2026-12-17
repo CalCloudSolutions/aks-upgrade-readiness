@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="418" viewBox="0 0 1120 418" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">One worker drain, three replicas, two required</title>
+  <desc id="desc">Before maintenance workers A, B and C serve requests and D has spare capacity. During the drain B and C serve. The new pod starts on D. At recovery B, C and D serve.</desc>
+  <rect width="1120" height="418" rx="18" fill="#182e31"/>
+  <g fill="#cfeab4" font-size="15" letter-spacing="2" font-weight="700">
+    <text x="36" y="39">CAL CLOUD  /  AKS</text>
+    <text x="1084" y="39" text-anchor="end">01   /   NODE MAINTENANCE</text>
+  </g>
+  <text x="36" y="85" font-size="31" fill="#faf9ef" font-weight="700">Can we drain worker A and keep two replicas ready?</text>
+  <g fill="#bed1cf" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="283" y="132">Worker A</text>
+    <text x="463" y="132">Worker B</text>
+    <text x="643" y="132">Worker C</text>
+    <text x="823" y="132">Worker D</text>
+    <text x="1003" y="132">Ready</text>
+  </g>
+  <g transform="translate(0 145)" font-size="19" font-weight="600">
+    <text x="36" y="33" fill="#faf9ef">Before</text>
+    <rect x="202" width="162" height="52" rx="7" fill="#cfeab4"/><text x="283" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="382" width="162" height="52" rx="7" fill="#cfeab4"/><text x="463" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="562" width="162" height="52" rx="7" fill="#cfeab4"/><text x="643" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="742" width="162" height="52" rx="7" fill="#32494b"/><text x="823" y="33" text-anchor="middle" fill="#dbe7e4">Spare</text>
+    <text x="1003" y="34" font-size="24" text-anchor="middle" fill="#cfeab4">3 / 3</text>
+  </g>
+  <g transform="translate(0 211)" font-size="19" font-weight="600">
+    <text x="36" y="33" fill="#faf9ef">Drain</text>
+    <rect x="202" width="162" height="52" rx="7" fill="#f2cb88"/><text x="283" y="33" text-anchor="middle" fill="#453619">Draining</text>
+    <rect x="382" width="162" height="52" rx="7" fill="#cfeab4"/><text x="463" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="562" width="162" height="52" rx="7" fill="#cfeab4"/><text x="643" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="742" width="162" height="52" rx="7" fill="#f2cb88"/><text x="823" y="33" text-anchor="middle" fill="#453619">Starting</text>
+    <text x="1003" y="34" font-size="24" text-anchor="middle" fill="#f2cb88">2 / 3</text>
+  </g>
+  <g transform="translate(0 277)" font-size="19" font-weight="600">
+    <text x="36" y="33" fill="#faf9ef">Restored</text>
+    <rect x="202" width="162" height="52" rx="7" fill="#32494b"/><text x="283" y="33" text-anchor="middle" fill="#dbe7e4">Cordoned</text>
+    <rect x="382" width="162" height="52" rx="7" fill="#cfeab4"/><text x="463" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="562" width="162" height="52" rx="7" fill="#cfeab4"/><text x="643" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <rect x="742" width="162" height="52" rx="7" fill="#cfeab4"/><text x="823" y="33" text-anchor="middle" fill="#1a3534">Serving</text>
+    <text x="1003" y="34" font-size="24" text-anchor="middle" fill="#cfeab4">3 / 3</text>
+  </g>
+  <path d="M36 354H1084" stroke="#506566"/>
+  <text x="36" y="388" font-size="17" fill="#dbe7e4">Illustrative sequence    /    One replica per host    /    An eligible fourth worker is already available.</text>
+</svg>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env*
+*.kubeconfig
+.kube/
+private/
+reports/
+*.pem
+*.key
+*.json
+!examples/hold.json
+!examples/rehearse.json
+demo/server

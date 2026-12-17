@@ -1,0 +1,45 @@
+name: Upgrade rehearsal
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test offline decisions and exit codes
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 review.py examples/rehearse.json
+          rc=0
+          python3 review.py examples/hold.json || rc=$?
+          test "$rc" = 1
+          bash -n tests/rehearse.sh
+  cluster:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified kind and kubectl in runner temp
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir -p tools
+          cd tools
+          curl -fsSL --retry 3 https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 -o kind
+          echo 'aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  kind' | sha256sum -c -
+          curl -fsSL --retry 3 https://dl.k8s.io/release/v1.35.8/bin/linux/amd64/kubectl -o kubectl
+          echo '874d5e72dbb819f43cff16bcd1e4f8bac5b7f2361fe1e55049b0a6c676fb0cbf  kubectl' | sha256sum -c -
+          chmod +x kind kubectl
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Build the demo service locally
+        run: |
+          CGO_ENABLED=0 go build -trimpath -o demo/server demo/server.go
+          docker build -t calcloud/catalogue:lab demo
+      - name: Validate manifests, prove a blocked eviction and rehearse a drain
+        run: bash tests/rehearse.sh
